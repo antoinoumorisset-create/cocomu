@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="color-scheme" content="dark light">
+<meta name="theme-color" content="#0e1014">
+<title>Cocomu Console</title>
+<link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+<div id="app">
+  <div class="boot-screen">
+    <div class="boot-card">
+      <span class="boot-logo" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="4 17 10 11 4 5"/><line x1="12" y1="19" x2="20" y2="19"/></svg>
+      </span>
+      <div class="spinner" role="status" aria-label="Chargement"></div>
+      <span class="label">Chargement de la console…</span>
+      <span class="sub">Récupération de vos serveurs et de la configuration.</span>
+    </div>
+  </div>
+</div>
+<noscript><div class="fatal"><div class="card"><div class="card-body"><h2>JavaScript requis</h2><p class="muted text-sm">Activez JavaScript pour utiliser la console.</p></div></div></div></noscript>
+<script>
+  window.DASHBOARD_BOOT = window.DASHBOARD_BOOT || {
+    csrf: '', user: {}, local: false, configFields: {}, logEvents: {},
+    automodRuleTypes: [], automodActions: [], radios: []
+  };
+</script>
+<script src="/static/app.js"></script>
+</body>
+</html>

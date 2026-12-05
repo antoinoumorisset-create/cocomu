@@ -1,0 +1,427 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Cocomu : un compagnon Discord avec questionnaire, état réel du bot, chat IA et salon collectif entre visiteurs.">
+  <meta name="color-scheme" content="dark">
+  <meta name="theme-color" content="#0b0d14">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Cocomu — compagnon Discord">
+  <meta property="og:description" content="Questionnaire express, état du bot en direct, chat branché sur son vrai moteur IA et salon collectif ouvert à tous les visiteurs.">
+  <meta property="og:locale" content="fr_FR">
+  <meta name="twitter:card" content="summary">
+  <title>Cocomu — compagnon Discord</title>
+  <link rel="preload" href="Inter.var-subset.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="style.css?v=24">
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Aller au contenu principal</a>
+  <div class="ambient" aria-hidden="true"></div>
+
+  <main class="page app-shell">
+    <aside class="rail">
+      <div class="brand">
+        <span class="brand-mark" aria-hidden="true">&gt;_</span>
+        <span class="brand-copy">
+          <strong translate="no">Cocomu</strong>
+          <small>compagnon Discord</small>
+        </span>
+      </div>
+
+      <nav class="main-tabs rail-nav" role="tablist" aria-label="Sections du site">
+        <button type="button" class="main-tab" id="tab-home" role="tab" aria-selected="true" aria-controls="home-card">
+          <span class="tab-icon" aria-hidden="true">01</span>
+          <span>Accueil</span>
+        </button>
+        <button type="button" class="main-tab" id="tab-quiz" role="tab" aria-selected="false" aria-controls="question-card">
+          <span class="tab-icon" aria-hidden="true">02</span>
+          <span>Questionnaire</span>
+        </button>
+        <button type="button" class="main-tab" id="tab-status" role="tab" aria-selected="false" aria-controls="state-card">
+          <span class="tab-icon" aria-hidden="true">03</span>
+          <span>État</span>
+        </button>
+        <button type="button" class="main-tab" id="tab-community" role="tab" aria-selected="false" aria-controls="community-card">
+          <span class="tab-icon" aria-hidden="true">04</span>
+          <span>Communauté</span>
+        </button>
+        <button type="button" class="main-tab main-tab--chat" id="tab-chat" role="tab" aria-selected="false" aria-controls="chat-card">
+          <span class="chat-signal" aria-hidden="true"></span>
+          <span>Chat</span>
+          <span class="main-tab-note">parler</span>
+        </button>
+        <button type="button" class="main-tab main-tab--admin" id="tab-admin" role="tab" aria-selected="false" aria-controls="admin-card">
+          <span class="tab-icon" aria-hidden="true">05</span>
+          <span>Admin</span>
+          <span class="main-tab-note">accès</span>
+        </button>
+      </nav>
+
+      <div class="rail-foot">
+        <span class="rail-pill"><span class="rail-pill-dot" aria-hidden="true"></span>session ouverte</span>
+        <span class="rail-faint">un bot, deux oreilles</span>
+      </div>
+    </aside>
+
+    <div class="workspace" id="main-content" tabindex="-1">
+      <header class="app-header">
+        <div>
+          <span class="eyebrow" id="section-kicker">Bienvenue</span>
+          <h1 id="section-title">Bienvenue chez Cocomu</h1>
+          <p id="section-subtitle">Tout ce que le bot sait faire, au même endroit.</p>
+        </div>
+        <div class="header-orbit" aria-hidden="true"><span></span></div>
+      </header>
+
+      <section class="view home-view" id="home-card" role="tabpanel" aria-labelledby="tab-home" aria-label="Accueil">
+        <div class="home-hero">
+          <div>
+            <span class="home-eyebrow">Cocomu · compagnon Discord</span>
+            <h2>Un bot qui <span>parle vraiment.</span></h2>
+            <p>Questionnaire express, état du bot en direct, chat branché sur son vrai moteur IA et salon collectif ouvert à tous les visiteurs. Aucun chiffre inventé.</p>
+            <div class="home-actions">
+              <button type="button" class="key key--primary" id="home-start">Commencer le questionnaire →</button>
+              <button type="button" class="key key--ghost" id="home-state">Voir l’état du bot</button>
+            </div>
+          </div>
+          <div class="home-mascot" aria-hidden="true">
+            <div class="home-mascot-face">
+              <span class="eye"></span><span class="eye"></span>
+              <span class="mouth"></span>
+            </div>
+            <span class="home-mascot-caption">en veille, mais réveillé</span>
+          </div>
+        </div>
+
+        <div class="home-status" id="home-status" role="status" aria-live="polite">
+          <span class="home-status-dot" aria-hidden="true"></span>
+          <span id="home-status-text">Lecture de l’état du bot…</span>
+          <span class="home-status-meta" id="home-status-meta"></span>
+        </div>
+
+        <div class="home-grid">
+          <button type="button" class="home-card" data-goto="quiz">
+            <span class="home-card-index" aria-hidden="true">01</span>
+            <span class="home-card-icon" aria-hidden="true">?</span>
+            <strong>Questionnaire</strong>
+            <span class="home-card-text">Six questions, un ton direct, et un résumé de ce que Cocomu a retenu.</span>
+            <span class="home-card-link">Commencer →</span>
+          </button>
+          <button type="button" class="home-card" data-goto="state">
+            <span class="home-card-index" aria-hidden="true">02</span>
+            <span class="home-card-icon" aria-hidden="true">◉</span>
+            <strong>État du bot</strong>
+            <span class="home-card-text">Latence, serveurs, mémoire et état des commandes lus sur le vrai serveur.</span>
+            <span class="home-card-link">Inspecter →</span>
+          </button>
+          <button type="button" class="home-card" data-goto="giveaways">
+            <span class="home-card-index" aria-hidden="true">03</span>
+            <span class="home-card-icon" aria-hidden="true">🎁</span>
+            <strong>Giveaways</strong>
+            <span class="home-card-text">Les lots ouverts, les participants et les gagnants tirés sur le vrai serveur.</span>
+            <span class="home-card-link">Voir les lots →</span>
+          </button>
+          <button type="button" class="home-card" data-goto="ranking">
+            <span class="home-card-index" aria-hidden="true">04</span>
+            <span class="home-card-icon" aria-hidden="true">★</span>
+            <strong>Classement XP</strong>
+            <span class="home-card-text">Les membres les plus actifs, tous serveurs confondus, avec leur niveau réel.</span>
+            <span class="home-card-link">Voir le classement →</span>
+          </button>
+          <button type="button" class="home-card" data-goto="bump">
+            <span class="home-card-index" aria-hidden="true">05</span>
+            <span class="home-card-icon" aria-hidden="true">✦</span>
+            <strong>Bump</strong>
+            <span class="home-card-text">Le classement des serveurs poussés et l’historique réel des bumps de la communauté.</span>
+            <span class="home-card-link">Voir le classement →</span>
+          </button>
+          <button type="button" class="home-card" data-goto="chat">
+            <span class="home-card-index" aria-hidden="true">06</span>
+            <span class="home-card-icon" aria-hidden="true">✎</span>
+            <strong>Chat avec Cocomu</strong>
+            <span class="home-card-text">Les réponses viennent de son moteur IA, pas d’un script pré-écrit.</span>
+            <span class="home-card-link">Discuter →</span>
+          </button>
+          <button type="button" class="home-card" data-goto="room">
+            <span class="home-card-index" aria-hidden="true">07</span>
+            <span class="home-card-icon" aria-hidden="true">#</span>
+            <strong>Chat collectif</strong>
+            <span class="home-card-text">Un seul salon pour toutes les personnes connectées sur le site, en direct.</span>
+            <span class="home-card-link">Rejoindre →</span>
+          </button>
+          <button type="button" class="home-card" data-goto="admin">
+            <span class="home-card-index" aria-hidden="true">08</span>
+            <span class="home-card-icon" aria-hidden="true">!</span>
+            <strong>Admin</strong>
+            <span class="home-card-text">Arrêt d’urgence du bot, protégé par mot de passe. Réservé aux admins.</span>
+            <span class="home-card-link">Ouvrir →</span>
+          </button>
+        </div>
+      </section>
+
+      <section class="view panel chat-view" id="question-card" role="tabpanel" aria-labelledby="tab-quiz" aria-label="Questions de Cocomu" hidden>
+        <div class="view-head">
+          <div>
+            <span class="eyebrow">Briefing</span>
+            <h2>Fais connaissance.</h2>
+          </div>
+          <div class="progress-wrap">
+            <span id="step-label">Question 1 sur 6</span>
+            <div class="meter" id="progress-meter" role="progressbar" aria-label="Progression du questionnaire" aria-valuemin="0" aria-valuemax="6" aria-valuenow="0">
+              <div class="meter-fill" id="progress-fill"></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="conversation">
+          <div class="day-divider"><span>session</span></div>
+          <div class="transcript" id="transcript" role="log" aria-live="polite" aria-relevant="additions"></div>
+          <div class="message-row">
+            <div class="avatar" id="mascot" aria-hidden="true">
+              <span class="eye"></span><span class="eye"></span>
+              <span class="mouth" id="mouth"></span>
+            </div>
+            <div class="message-stack">
+              <div class="message-author">Cocomu <span class="author-tag">bot</span></div>
+              <div class="bubble bubble--cocomu">
+                <p id="question-text" aria-live="polite">Chargement…</p>
+              </div>
+              <div class="answers" id="answers"></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="controls">
+          <button type="button" class="key key--ghost" id="back-btn" hidden>Retour</button>
+          <button type="button" class="key key--primary" id="next-btn" hidden>Valider</button>
+        </div>
+        <p class="hint" id="hint">Entrée valide la réponse.</p>
+        <noscript>
+          <p class="hint">Le questionnaire demande JavaScript. Sur Discord, tu peux aussi utiliser <code translate="no">/ask</code>.</p>
+        </noscript>
+      </section>
+
+      <section class="view console" id="state-card" role="tabpanel" aria-labelledby="tab-status" hidden aria-label="État du bot">
+        <div class="view-head">
+          <div>
+            <span class="eyebrow">Instruments</span>
+            <h2 id="state-title">État du bot</h2>
+            <p id="state-meta" role="status" aria-live="polite">Lecture des instruments…</p>
+          </div>
+          <div class="state-actions">
+            <button type="button" class="key key--ghost" id="refresh-state">Actualiser</button>
+            <button type="button" class="key key--ghost" id="state-restart">↺ Questionnaire</button>
+          </div>
+        </div>
+
+        <div class="state-grid" id="state-grid" aria-busy="false"></div>
+      </section>
+
+      <section class="view console community-panel" id="community-card" role="tabpanel" aria-labelledby="tab-community" hidden aria-label="Communauté du bot">
+        <div class="view-head">
+          <div>
+            <span class="eyebrow">La communauté</span>
+            <h2 id="community-title">Ce que le bot partage</h2>
+            <p id="community-meta" role="status" aria-live="polite">Giveaways, classement XP et bump, lus sur le vrai serveur.</p>
+          </div>
+        </div>
+
+        <div class="console-tabs community-tabs" role="tablist" aria-label="Contenus communautaires">
+          <button type="button" class="console-tab community-tab" id="tab-giveaway" role="tab" aria-selected="true" aria-controls="giveaway-view" tabindex="0">Giveaways</button>
+          <button type="button" class="console-tab community-tab" id="tab-ranking" role="tab" aria-selected="false" aria-controls="ranking-view" tabindex="-1">Classement XP</button>
+          <button type="button" class="console-tab community-tab" id="tab-bump" role="tab" aria-selected="false" aria-controls="bump-view" tabindex="-1">Bump</button>
+        </div>
+
+        <div id="giveaway-view" role="tabpanel" aria-labelledby="tab-giveaway">
+          <div class="bump-hero giveaway-hero">
+            <div>
+              <h3><span class="bump-spark giveaway-spark" aria-hidden="true">🎁</span>Les lots à gagner.</h3>
+              <p>Les giveaways ouverts et les derniers résultats, lus sur le vrai serveur.</p>
+            </div>
+            <span class="bump-badge giveaway-badge">Tirage au sort</span>
+          </div>
+          <p class="bump-meta giveaway-meta" id="giveaway-meta" role="status" aria-live="polite">Lecture des giveaways…</p>
+          <div class="giveaway-list" id="giveaway-list" aria-busy="false"></div>
+        </div>
+
+        <div id="ranking-view" role="tabpanel" aria-labelledby="tab-ranking" hidden>
+          <div class="bump-hero ranking-hero">
+            <div>
+              <h3><span class="bump-spark ranking-spark" aria-hidden="true">★</span>Les plus actifs.</h3>
+              <p>Le classement XP réel, agrégé sur tous les serveurs du bot.</p>
+            </div>
+            <span class="bump-badge ranking-badge">XP gagnée en discutant</span>
+          </div>
+          <p class="bump-meta ranking-meta" id="ranking-meta" role="status" aria-live="polite">Lecture du classement…</p>
+          <ol class="ranking-list" id="ranking-list" aria-busy="false"></ol>
+        </div>
+
+        <div id="bump-view" role="tabpanel" aria-labelledby="tab-bump" hidden>
+          <div class="bump-hero">
+            <div>
+              <h3><span class="bump-spark" aria-hidden="true">✦</span>Chaque bump laisse une trace.</h3>
+              <p>L’historique réel des serveurs poussés par la communauté.</p>
+            </div>
+            <span class="bump-badge">Propulsé par vous</span>
+          </div>
+          <p class="bump-meta" id="bump-meta" role="status" aria-live="polite">Historique du bump…</p>
+          <div class="bump-list" id="bump-list" aria-busy="false"></div>
+        </div>
+      </section>
+
+      <section class="view chat-panel" id="chat-card" role="tabpanel" aria-labelledby="tab-chat" hidden aria-label="Chat : Cocomu ou salon entre humains">
+        <div class="view-head">
+          <div>
+            <span class="eyebrow">Deux voix</span>
+            <h2>Chat</h2>
+            <p id="chat-meta" role="status" aria-live="polite">Cocomu ou de vraies personnes, au choix.</p>
+          </div>
+          <button type="button" class="key key--ghost" id="chat-clear">Effacer</button>
+        </div>
+
+        <div class="console-tabs chat-modes" role="tablist" aria-label="Mode de chat">
+          <button type="button" class="console-tab chat-mode" id="chat-mode-bot" role="tab" aria-selected="true" aria-controls="chat-bot-view" tabindex="0">Avec Cocomu</button>
+          <button type="button" class="console-tab chat-mode chat-mode--people" id="chat-mode-people" role="tab" aria-selected="false" aria-controls="chat-people-view" tabindex="-1">Chat collectif <span class="chat-mode-live">direct</span></button>
+        </div>
+
+        <div id="chat-bot-view" role="tabpanel" aria-labelledby="chat-mode-bot">
+          <details class="api-details">
+            <summary>API du bot <span>avancé</span></summary>
+            <div class="chat-api-row">
+              <label for="chat-api">Adresse</label>
+              <input id="chat-api" name="api-url" type="url" inputmode="url" spellcheck="false" autocomplete="off" placeholder="https://… (facultatif)">
+              <button type="button" class="key key--ghost" id="chat-api-save">Enregistrer</button>
+            </div>
+          </details>
+
+          <div class="chat-log" id="chat-log" role="log" aria-live="polite" aria-relevant="additions">
+            <p class="chat-empty" id="chat-empty">Cocomu est là. Dis-lui quelque chose : les réponses viennent de son vrai moteur IA, pas d’un script.</p>
+          </div>
+
+          <form class="composer" id="chat-form">
+            <textarea id="chat-input" name="message" rows="2" maxlength="2000" aria-label="Ton message" aria-describedby="chat-hint" autocomplete="off" enterkeyhint="send" placeholder="Écris à Cocomu…"></textarea>
+            <button type="submit" class="key key--primary chat-send" id="chat-send">Envoyer →</button>
+          </form>
+          <p class="hint" id="chat-hint">Entrée envoie · Maj+Entrée pour un retour à la ligne.</p>
+        </div>
+
+        <div id="chat-people-view" role="tabpanel" aria-labelledby="chat-mode-people" hidden>
+          <div class="room-invite">
+            <span class="invite-icon" aria-hidden="true">✦</span>
+            <p class="room-meta" id="room-meta" role="status" aria-live="polite">Un seul salon pour tous les visiteurs du site.</p>
+            <p class="room-empty">Les messages viennent de toutes les personnes connectées, sur toutes les pages. Aucune IA ne parle ici.</p>
+            <button type="button" class="key key--primary" id="room-open">Ouvrir le chat collectif →</button>
+          </div>
+        </div>
+      </section>
+
+      <section class="view console admin-panel" id="admin-card" role="tabpanel" aria-labelledby="tab-admin" hidden aria-label="Administration du bot">
+        <div class="view-head">
+          <div>
+            <span class="eyebrow">Accès</span>
+            <h2>Admin</h2>
+            <p id="admin-meta" role="status" aria-live="polite">Outils réservés aux admins du bot.</p>
+          </div>
+        </div>
+
+        <div class="console-tabs admin-tabs" role="tablist" aria-label="Outils d'administration">
+          <button type="button" class="console-tab admin-tab" id="tab-emergency" role="tab" aria-selected="true" aria-controls="emergency-view">Arrêt d'urgence</button>
+        </div>
+
+        <div id="emergency-view" role="tabpanel" aria-labelledby="tab-emergency">
+          <div class="admin-lock">
+            <span class="admin-lock-icon" aria-hidden="true">!</span>
+            <div>
+              <strong>Arrêt d'urgence</strong>
+              <p>Quand il est actif, toutes les commandes du bot répondent avec un message d'erreur unique. Coupe-le pour rétablir les commandes.</p>
+            </div>
+          </div>
+
+          <p class="admin-state" id="emergency-state" role="status" aria-live="polite">Lecture de l'état d'urgence…</p>
+
+          <form class="admin-form" id="emergency-form">
+            <label for="emergency-password">Mot de passe admin</label>
+            <input id="emergency-password" name="admin-password" type="password" maxlength="64" autocomplete="off" spellcheck="false" aria-describedby="emergency-hint" placeholder="Mot de passe" required>
+            <div class="admin-actions">
+              <button type="submit" class="key key--danger" id="emergency-on">Activer l'arrêt d'urgence</button>
+              <button type="button" class="key key--ghost" id="emergency-off">Réactiver le bot</button>
+            </div>
+          </form>
+          <p class="hint" id="emergency-hint">Code d'erreur transmis aux admins : <code translate="no">2713873189</code></p>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <button type="button" class="room-dock" id="room-dock" aria-controls="room-drawer" aria-expanded="false" aria-haspopup="dialog">
+    <span class="room-dock-dot" aria-hidden="true"></span>
+    Chat collectif
+    <span class="room-dock-count" id="room-dock-count">0</span>
+  </button>
+
+  <div class="room-overlay" id="room-drawer" hidden role="dialog" aria-modal="true" aria-labelledby="room-drawer-title" aria-describedby="room-drawer-meta">
+    <div class="room-overlay-glow" aria-hidden="true"></div>
+
+    <div class="room-shell">
+      <aside class="room-sidebar" aria-label="Navigation du chat collectif">
+        <div class="room-sidebar-brand"><span class="brand-mark" aria-hidden="true">&gt;_</span> <span translate="no">Cocomu</span></div>
+
+        <div class="room-sidebar-section">
+          <span class="room-sidebar-label">Espace</span>
+          <div class="room-sidebar-item room-sidebar-item--active" aria-current="page">
+            <span class="room-sidebar-hash" aria-hidden="true">#</span>
+            général
+            <span class="room-sidebar-dot" aria-hidden="true"></span>
+          </div>
+        </div>
+
+        <div class="room-sidebar-section">
+          <span class="room-sidebar-label">En ligne · <span id="room-sidebar-count">0</span></span>
+          <ul class="room-people" id="room-people" aria-live="polite"></ul>
+        </div>
+
+        <div class="room-sidebar-foot">
+          <span>Un seul salon pour tous les visiteurs du site.</span>
+          <span class="room-sidebar-policy">50 derniers messages conservés</span>
+        </div>
+      </aside>
+
+      <div class="room-main">
+        <header class="room-overlay-head">
+          <div>
+            <nav class="room-crumb" aria-label="Fil d’Ariane">Site <span>/</span> Chat <span>/</span> <strong>Général</strong></nav>
+            <span class="room-live-pill"><span class="room-live-dot" aria-hidden="true"></span>En direct</span>
+            <h2 id="room-drawer-title">Chat collectif</h2>
+            <span id="room-drawer-meta" role="status" aria-live="polite">Un salon pour tout le site.</span>
+          </div>
+          <div class="room-overlay-actions">
+            <span class="room-live-count" id="room-live-count" aria-label="Personnes connectées">0</span>
+            <button type="button" class="key key--ghost room-drawer-close" id="room-drawer-close" aria-label="Fermer le chat collectif">×</button>
+          </div>
+        </header>
+
+        <div class="room-join room-join--drawer">
+          <label for="room-name">Ton pseudo</label>
+          <input id="room-name" name="pseudo" type="text" maxlength="24" autocomplete="nickname" spellcheck="false" placeholder="Ton prénom…">
+          <button type="button" class="key key--primary" id="room-join">Rejoindre</button>
+          <button type="button" class="key key--ghost" id="room-leave" hidden>Quitter</button>
+        </div>
+
+        <div class="chat-log room-log" id="room-log" role="log" aria-live="polite" aria-relevant="additions">
+          <p class="chat-empty" id="room-empty">Un seul salon pour tous les visiteurs. Les messages des autres apparaissent ici en direct.</p>
+        </div>
+
+        <form class="composer room-compose" id="room-form">
+          <textarea id="room-input" name="message" rows="2" maxlength="2000" aria-label="Message pour les autres visiteurs" aria-describedby="room-hint" autocomplete="off" enterkeyhint="send" placeholder="Écris à tout le monde…" disabled></textarea>
+          <button type="submit" class="key key--primary chat-send" id="room-send" disabled>Envoyer →</button>
+        </form>
+        <p class="hint" id="room-hint">Entrée envoie · Maj+Entrée pour un retour à la ligne · Échap pour fermer.</p>
+      </div>
+    </div>
+  </div>
+
+  <script>window.COCOMU_API_BASE = "";</script>
+  <script src="app.js?v=24"></script>
+</body>
+</html>
